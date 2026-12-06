@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KROK-1 PRO | Тестування</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f1f5fb;
+  color: #172b4d;
+  min-height: 100vh;
+}
+
+header {
+  background: #102b50;
+  color: white;
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #8bbcff;
+  font-weight: 800;
+}
+
+header h1 {
+  font-size: 25px;
+  margin: 12px 0 5px;
+}
+
+header p {
+  color: #c5d7ed;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 0 16px;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 8px 30px rgba(20,50,90,.07);
+}
+
+.tag {
+  display: inline-block;
+  background: #e8f2ff;
+  color: #1764b0;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+h2 {
+  font-size: 21px;
+  line-height: 1.45;
+  margin: 23px 0;
+}
+
+.option {
+  border: 1px solid #dce5f0;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 11px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: .2s;
+  font-size: 15px;
+}
+
+.option:hover {
+  border-color: #3988dc;
+  background: #f5f9ff;
+}
+
+.option.selected {
+  border: 2px solid #287bd0;
+  background: #edf5ff;
+}
+
+.letter {
+  background: #edf1f7;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+button {
+  width: 100%;
+  border: none;
+  border-radius: 11px;
+  padding: 15px;
+  margin-top: 18px;
+  background: #1769b7;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #aabbd0;
+  cursor: not-allowed;
+}
+
+.result {
+  display: none;
+  margin-top: 20px;
+  padding: 17px;
+  background: #edf5ff;
+  border-radius: 12px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  color: #8a9bb0;
+  font-size: 12px;
+  padding: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">KROK-1 PRO</div>
+  <h1>Медичне тестування</h1>
+  <p>Перевір свої знання. Досягни результату.</p>
+</header>
+
+<div class="container">
+
+  <div class="info">
+    <span>Тема: Репродуктивна система</span>
+    <span>Запитання 1 / 1</span>
+  </div>
+
+  <div class="card">
+
+    <span class="tag">АНАТОМІЯ · ГІСТОЛОГІЯ</span>
+
+    <h2>
+      Які клітини яєчка забезпечують формування
+      гематотестикулярного бар'єра?
+    </h2>
+
+    <div id="options"></div>
+
+    <button id="check" disabled onclick="checkAnswer()">
+      Підтвердити відповідь
+    </button>
+
+    <div class="result" id="result"></div>
+
+  </div>
+</div>
+
+<footer>
+  KROK-1 PRO · Система підготовки до ЄДКІ
+</footer>
+
+<script>
+
+const answers = [
+  ["A", "Клітини Лейдіга"],
+  ["B", "Клітини Сертолі"],
+  ["C", "Сперматогонії"],
+  ["D", "Первинні сперматоцити"]
+];
+
+let selected = null;
+
+const options = document.getElementById("options");
+const check = document.getElementById("check");
+
+answers.forEach(([letter, text]) => {
+
+  const div = document.createElement("div");
+  div.className = "option";
+
+  div.innerHTML = `
+    <span class="letter">${letter}</span>
+    <span>${text}</span>
+  `;
+
+  div.onclick = () => {
+    if (selected !== null) return;
+
+    selected = letter;
+
+    document.querySelectorAll(".option").forEach(el => {
+      el.classList.remove("selected");
+    });
+
+    div.classList.add("selected");
+    check.disabled = false;
+  };
+
+  options.appendChild(div);
+
+});
+
+function checkAnswer() {
+
+  if (!selected) return;
+
+  const result = document.getElementById("result");
+
+  document.querySelectorAll(".option").forEach(el => {
+    el.style.pointerEvents = "none";
+  });
+
+  check.disabled = true;
+
+  if (selected === "B") {
+
+    result.innerHTML = `
+      <strong style="color:#16834b">
+      ✓ Правильна відповідь!
+      </strong>
+      <br><br>
+      Клітини Сертолі формують гематотестикулярний
+      бар'єр завдяки щільним контактам між собою.
+      Він захищає статеві клітини від імунної системи.
+    `;
+
+  } else {
+
+    result.innerHTML = `
+      <strong style="color:#c0392b">
+      ✕ Неправильна відповідь.
+      </strong>
+      <br><br>
+      Правильна відповідь: <b>B. Клітини Сертолі.</b>
+      <br><br>
+      Вони формують гематотестикулярний бар'єр
+      завдяки щільним контактам між сусідніми клітинами.
+    `;
+
+  }
+
+  result.style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
